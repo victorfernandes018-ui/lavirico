@@ -1,0 +1,22 @@
+# só os arquivos do kit que o site usa
+assets/*
+!assets/system.css
+!assets/system.js
+!assets/motion/
+assets/motion/*
+!assets/motion/motion.css
+!assets/motion/motion.js
+!assets/layout/
+assets/layout/*
+!assets/layout/layout.css
+!assets/moments/
+assets/moments/*
+!assets/moments/moments.js
+!assets/moments/lib.js
+!assets/moments/picture-develops/
+assets/moments/picture-develops/*
+!assets/moments/picture-develops/moment.js
+!assets/moments/picture-develops/moment.css
+.taste-skill/
+.DS_Store
+node_modules/

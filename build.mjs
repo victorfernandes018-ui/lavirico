@@ -1,0 +1,48 @@
+// Gera index.html e catalogo.html a partir de src/*.html e data/products.mjs
+// Uso: node build.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+import { products } from './data/products.mjs';
+
+const live = products.filter(p => p.p > 0);
+const bySlug = Object.fromEntries(live.map(p => [p.u, p]));
+const brl = v => 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const store = u => `https://lavirico.com.br/produtos/${u}/`;
+const off = p => (p.c && p.c > p.p) ? Math.round((1 - p.p / p.c) * 100) : 0;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+function card(p, { lazy = true, cls = 'span-3' } = {}) {
+  const pct = off(p);
+  const tag = p.so ? '<span class="pc__tag pc__tag--out">Esgotado</span>'
+    : p.fg ? '<span class="pc__tag">Frete grátis</span>'
+    : pct >= 5 ? `<span class="pc__tag">${pct}% off</span>` : '';
+  const was = (p.c && p.c > p.p) ? `<s>${brl(p.c)}</s>` : '';
+  const inst = p.p >= 300 ? `<span class="pc__inst">ou 12x de ${brl(Math.round(p.p / 12 * 100) / 100)}</span>` : '';
+  return `<a class="tile pc ${cls}" href="${store(p.u)}" data-brand="${p.b}" data-g="${p.g}">
+  <span class="tile__media pc__media">${tag}<img src="${p.img}" alt="${esc(p.n)}" width="1024" height="1024"${lazy ? ' loading="lazy"' : ''}></span>
+  <span class="pc__body"><span class="pc__brand">${p.b}</span><span class="pc__name">${esc(p.n.replace(/^(Technos|Forlan|Condor|Mormaii) /, ''))}</span>
+  <span class="pc__price">${was}<b>${brl(p.p)}</b></span>${inst}</span>
+</a>`;
+}
+
+function fill(tpl) {
+  return tpl
+    .replace(/\{\{cards:([^}]+)\}\}/g, (_, list) => list.split(',').map(s => {
+      s = s.trim(); const big = s.endsWith('*'); s = s.replace('*', '');
+      const p = bySlug[s]; if (!p) throw new Error('produto não encontrado: ' + s);
+      return card(p, { cls: big ? 'span-6 pc--big' : 'span-3' });
+    }).join('\n'))
+    .replace(/\{\{catalog\}\}/g, () => live
+      .slice().sort((a, b) => (a.so - b.so) || (b.p - a.p))
+      .map(p => card(p, { cls: '' })).join('\n'))
+    .replace(/\{\{count\}\}/g, String(live.length))
+    .replace(/\{\{from:(\w+)\}\}/g, (_, b) => brl(Math.min(...live.filter(p => p.b === b).map(p => p.p))))
+    .replace(/\{\{fromShort:(\w+)\}\}/g, (_, b) => 'R$\u00a0' + Math.min(...live.filter(p => p.b === b).map(p => p.p)).toLocaleString('pt-BR'))
+    .replace(/\{\{price:([^}]+)\}\}/g, (_, s) => brl(bySlug[s.trim()].p))
+    .replace(/\{\{url:([^}]+)\}\}/g, (_, s) => store(s.trim()))
+    .replace(/\{\{img:([^}]+)\}\}/g, (_, s) => bySlug[s.trim()].img);
+}
+
+for (const f of ['index.html', 'catalogo.html']) {
+  writeFileSync(f, fill(readFileSync('src/' + f, 'utf8')));
+  console.log('ok', f);
+}

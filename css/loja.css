@@ -1,0 +1,93 @@
+/* Lavi Rico: o que fica dentro das fotos e dos cards de produto (o resto vem de assets/system.css) */
+
+/* logo da loja no lugar da marca: o fundo creme do arquivo some sobre o creme da página */
+.brand-logo { display: inline-flex; align-items: center; }
+.brand-logo img { height: 54px; width: auto; }
+@media (max-width: 639px) { .brand-logo img { height: 40px; } }
+.closing .brand-logo img { height: 88px; }
+
+/* fotos de produto (fundo branco): um painel branco, o relógio inteiro, sem corte */
+.pc-panel, .pc__media { background: #fff; }
+.pc-panel img, .pc__media img { object-fit: contain !important; padding: 6%; }
+.menu-card .pc-panel { --p-h: 180px; }
+
+/* card de produto */
+.pc { position: relative; }
+.pc__media { --tile-ratio: 1 / 1; }
+.pc__tag { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px;
+  background: var(--p-accent); color: var(--p-accent-ink); font: 500 12px/1.5 var(--font-text); letter-spacing: .02em; }
+.pc__tag--out { background: var(--p-surface); color: var(--p-muted); }
+.pc__body { display: grid; gap: 4px; }
+.pc__brand { font: 500 12px/1.4 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pc__name { font: 500 16px/1.35 var(--font-text); color: var(--ink); }
+.pc__price { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.pc__price b { font: 400 22px/1.2 var(--font-display); }
+.pc__price s { color: var(--muted); font-size: 14px; }
+.pc__inst { color: var(--muted); font-size: 14px; }
+
+/* vitrine: duas fileiras, cada uma numa tela; um card grande por fileira */
+#vitrine .pc__media { aspect-ratio: auto; height: min(440px, calc(var(--ly-fit, 100vh) - 300px)); }
+#vitrine .pc--big .pc__media img { padding: 4%; }
+#vitrine .pc--big .pc__name { font-size: 18px; }
+@media (max-width: 1023px) { #vitrine .pc-grid > .pc { grid-column: span 6; } #vitrine .pc__media { height: auto; aspect-ratio: 1 / 1; } #vitrine .pc-grid > .pc--big { grid-column: span 12; } #vitrine .pc--big .pc__media { aspect-ratio: 4 / 3; } }
+
+/* marcas: a foto troca com a linha sob o ponteiro (data-peek, system.js) */
+.brand-rows li { cursor: pointer; }
+.brand-rows .rows__value { font: 400 20px/1.2 var(--font-display); white-space: nowrap; }
+.brand-more { margin-top: var(--s-6); }
+.peek-photo { min-height: min(620px, var(--ly-fit)); }
+@media (max-width: 1023px) { .peek-photo { min-height: 0; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
+
+/* Forlan: a foto do Primoris se revela (picture-develops) */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows--link li > a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); width: 100%; color: inherit; text-decoration: none; }
+.rows--link .rows__value { font: 400 20px/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* automáticos: faixa escura, fotos escuras */
+.auto-grid .tile__media { --tile-ratio: auto; height: min(520px, calc(var(--ly-fit, 100vh) - 260px)); background: #0d0f0e; }
+.auto-grid .tile__media img { object-fit: cover; }
+@media (max-width: 1023px) { .auto-grid .tile__media { height: auto; aspect-ratio: 4 / 5; } }
+
+/* presentes */
+.gift-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
+.gift-photo img { display: block; width: 100%; height: 100%; }
+@media (max-width: 1023px) { .gift-photo { height: auto; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
+
+/* como comprar */
+.buy__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); background: #fff; }
+.buy__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .buy__photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* catálogo */
+.cat-head { padding-top: calc(var(--nav-h, 72px) + var(--s-8)); padding-bottom: var(--s-6); }
+.cat-filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+.chip { height: 44px; padding: 0 var(--s-5); border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg);
+  color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer; transition: background .2s, color .2s; }
+.chip:hover { background: var(--p-surface); }
+.chip[aria-pressed="true"] { background: var(--p-accent); color: var(--p-accent-ink); border-color: var(--p-accent); }
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--gutter, 24px); padding-bottom: var(--s-10, 120px); }
+@media (max-width: 1023px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) 12px; } .pc__price b { font-size: 19px; } .pc__inst { font-size: 13px; } }
+.cat-grid .pc[hidden] { display: none; }
+.cat-count { color: var(--muted); margin-top: var(--s-4); }
+
+/* títulos sem hifenização no meio da palavra */
+h1, h2 { hyphens: manual; -webkit-hyphens: manual; }
+/* @relogioslavirico quebra em telas estreitas */
+.rows--spec .rows__value { overflow-wrap: anywhere; text-align: right; }
+/* a palavra grande do rodapé: espaço para as ascendentes da serifa */
+.close__word { padding-top: .12em; line-height: 1.05; }
+@media (max-width: 1023px) {
+  .develop { aspect-ratio: 4 / 3; }
+  .peek-photo { height: auto; }
+  .auto-grid > .auto { grid-column: span 6; }
+  .auto-grid > .auto:nth-child(3) { grid-column: span 12; }
+  .auto-grid .tile__media { aspect-ratio: 1 / 1; }
+  .auto-grid > .auto:nth-child(3) .tile__media { aspect-ratio: 16 / 9; }
+  .auto-grid .tile__head { flex-direction: column; gap: 2px; }
+}
+.footer__col a { overflow-wrap: anywhere; }
