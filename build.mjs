@@ -1,6 +1,7 @@
 // Gera index.html e catalogo.html a partir de src/*.html e data/products.mjs
 // Uso: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { products } from './data/products.mjs';
 
 const live = products.filter(p => p.p > 0);
@@ -42,7 +43,17 @@ function fill(tpl) {
     .replace(/\{\{img:([^}]+)\}\}/g, (_, s) => bySlug[s.trim()].img);
 }
 
-for (const f of ['index.html', 'catalogo.html']) {
-  writeFileSync(f, fill(readFileSync('src/' + f, 'utf8')));
+// Política de segurança (CSP): só arquivos deste site; cada <script> inline entra pelo seu hash.
+function csp(html) {
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+  const policy = ["default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'",
+    "form-action 'none'", 'upgrade-insecure-requests'].join('; ');
+  return html.replace('{{csp}}', policy);
+}
+
+for (const f of ['index.html', 'catalogo.html', 'privacidade.html']) {
+  writeFileSync(f, csp(fill(readFileSync('src/' + f, 'utf8'))));
   console.log('ok', f);
 }
