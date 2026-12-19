@@ -9,7 +9,10 @@
 /* fotos de produto (fundo branco): um painel branco, o relógio inteiro, sem corte */
 .pc-panel, .pc__media { background: #fff; }
 .pc-panel img, .pc__media img { object-fit: contain !important; padding: 6%; }
-.menu-card .pc-panel { --p-h: 180px; }
+.menu-card .pc-panel { position: relative; overflow: hidden; height: 180px; border-radius: var(--r-md); }
+.menu-card .pc-panel > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.menu-card:hover .pc-panel > .frame__img { transform: scale(1.03); }
+.menu-card .pc-panel > .frame__img { transition: transform 400ms var(--ease); }
 
 /* card de produto */
 .pc { position: relative; }
