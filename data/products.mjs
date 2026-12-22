@@ -1,4 +1,4 @@
-// Catálogo levantado de lavirico.com.br em 14/12/2026 (nomes, preços e fotos da loja atual).
+// Catálogo levantado de lavirico.com.br em 14/12/2026, preços e estoque conferidos em 22/12/2026 (nomes, preços e fotos da loja atual).
 // b: marca · g: m (masculino) / f (feminino) · p: preço · c: preço "de" · so: esgotado · fg: frete grátis
 const C = 'https://acdn-us.mitiendanube.com/stores/007/920/486/products/';
 export const products = [
@@ -15,15 +15,15 @@ export const products = [
   { u:'forlan-motaris-swiss-made-400402', n:'Forlan Motaris 400402', b:'Forlan', g:'m', p:2300, c:2690, i:'motaris-3a-692f1d08f421d1dbcf17967722382626' },
   { u:'forlan-motaris-swiss-made-400401-1m7b5', n:'Forlan Motaris 400401', b:'Forlan', g:'m', p:2300, c:2690, i:'motaris-4a-32c8039b86f935630e17967720164173' },
   { u:'forlan-fem-virenza-diamantes-oficiais-21004-1cbca', n:'Forlan Virenza com diamantes 21004', b:'Forlan', g:'f', p:3420, c:4180, i:'virenza-3-dd84e4734f5776398b17971133557150' },
-  { u:'forlan-fem-virenza-diamantes-oficiais-21005-15lnr', n:'Forlan Virenza com diamantes 21005', b:'Forlan', g:'f', p:3420, c:4180, i:'virenza-a1-77c77b4fbf3fd6210a17971144589654' },
+  { u:'forlan-fem-virenza-diamantes-oficiais-21005-15lnr', n:'Forlan Virenza com diamantes 21005', b:'Forlan', g:'f', p:3420, c:4180, so:true, i:'virenza-a1-77c77b4fbf3fd6210a17971144589654' },
   // Technos masculino
   { u:'relogio-technos-masculino-ts-carbon-fibra-carbono-js25bdq-2p', n:'Technos TS Carbon Fibra de Carbono JS25BDQ/2P', b:'Technos', g:'m', p:2200, c:2390, i:'js25bdq2p_4-5e70aab0e216af5f4917937559992214' },
   { u:'relogio-technos-masculino-gmt-prata-nh34ad-1p-p7eym', n:'Technos GMT Prata NH34AD/1P', b:'Technos', g:'m', p:2150, c:2300, i:'nh34ad1p_4-09e28d03b64ab463e317969981806647' },
-  { u:'relogio-technos-masculino-automatico-diver-prata-8205qd-1v', n:'Technos Automático Diver 8205QD/1V', b:'Technos', g:'m', p:1839, c:0, fg:true, i:'8205qd1v_1-83023f5b6f64123a3b17909045876993' },
-  { u:'relogio-technos-masculino-automatico-diver-prata-8205qc-1a', n:'Technos Automático Diver 8205QC/1A', b:'Technos', g:'m', p:1839, c:0, i:'8205qc1a_1-7a41f64a4e1d46788117909037790254' },
+  { u:'relogio-technos-masculino-automatico-diver-prata-8205qd-1v', n:'Technos Automático Diver 8205QD/1V', b:'Technos', g:'m', p:1839, c:0, i:'8205qd1v_1-83023f5b6f64123a3b17909045876993' },
+  { u:'relogio-technos-masculino-automatico-diver-prata-8205qc-1a', n:'Technos Automático Diver 8205QC/1A', b:'Technos', g:'m', p:1839, c:0, so:true, i:'8205qc1a_1-7a41f64a4e1d46788117909037790254' },
   { u:'relogio-technos-masculino-automatico-dress-prata-8205pn-0k-1go55', n:'Technos Automático Dress 8205PN/0K', b:'Technos', g:'m', p:1260, c:1390, i:'8205pn0k_1-eb39094fa22fded07d17948838493665' },
   { u:'relogio-technos-masculino-automatico-diver-prata-8205pj-2p', n:'Technos Automático Diver 8205PJ/2P', b:'Technos', g:'m', p:1189, c:1320, i:'8205pj2p_1-505dd46444f2eff42f17905440139119' },
-  { u:'relogio-technos-automatico-open-heart-rose-g3265aw-0m', n:'Technos Automático Open Heart G3265BA/0P', b:'Technos', g:'m', p:1273, c:1340, i:'g3265ba0p_1-6c401f9f9909d8364b17900117426337' },
+  { u:'relogio-technos-automatico-open-heart-rose-g3265aw-0m', n:'Technos Automático Open Heart G3265BA/0P', b:'Technos', g:'m', p:1273, c:1340, so:true, i:'g3265ba0p_1-6c401f9f9909d8364b17900117426337' },
   { u:'relogio-technos-automatico-skeleton-bicolor-8n24am-0p', n:'Technos Automático Skeleton 8N24AM/0P', b:'Technos', g:'m', p:1225.5, c:1290, i:'58bea118-542f-4bd3-92b0-2be4ac54d1ea-81ef341e7bd56de87017874986458631' },
   { u:'relogio-technos-masculino-ts-carbon-prata-js25bcw-1p', n:'Technos TS Carbon Mostrador Preto JS25BCW/1P', b:'Technos', g:'m', p:1045, c:1159, i:'chatgpt-image-23-de-ago-de-2026-15_45_12-a6d55b4c8db657c65d17875107380096' },
   { u:'relogio-technos-masculino-ts-carbon-prata-js25bbc-t1p', n:'Technos TS Carbon Prata JS25BBC/T1P', b:'Technos', g:'m', p:1130, c:1190, i:'chatgpt-image-23-de-ago-de-2026-14_16_02-6e4f1ad7414ed2643717875054355555' },
@@ -42,8 +42,8 @@ export const products = [
   { u:'relogio-technos-feminino-slim-dourado-2025ltx-1t', n:'Technos Feminino Slim Dourado 2025LTX/1T', b:'Technos', g:'f', p:619, c:660, i:'2025ltx1t_1-7e5eac7a3a89e2c7d717894285398941' },
   { u:'relogio-technos-feminino-brilho-dourado-2035ncj-1p-hf9gg', n:'Technos Feminino Brilho Dourado 2035NCJ/1P', b:'Technos', g:'f', p:468, c:520, i:'2035ncj1p_1-jpg-9e05123a67e9f815a417894292077523' },
   { u:'relogio-technos-feminino-boutique-dourado-2035ndb-1k', n:'Technos Feminino Boutique Dourado 2035NDB/1K', b:'Technos', g:'f', p:419, c:450, i:'2035ndb1k_1-28523f3dafad6dc5cf17894304445388' },
-  { u:'relogio-technos-feminino-elos-bicolor-2035nas-1k', n:'Technos Feminino Elos Bicolor 2035NAS/1K', b:'Technos', g:'f', p:0, c:0, i:'2035nas1k_1-jpg-9454a877e4a1167e0c17876160063974' },
-  { u:'relogio-technos-feminino-ceramic-sapphire-dourado-2035ncq-2n', n:'Technos Feminino Ceramic Sapphire 2035NCQ/2N', b:'Technos', g:'f', p:1097, c:1219, so:true, i:'2035ncq2n_1-jpg-32fd4e6c2152b84e2717893311107295' },
+  { u:'relogio-technos-feminino-elos-bicolor-2035nas-1k', n:'Technos Feminino Elos Bicolor 2035NAS/1K', b:'Technos', g:'f', p:665, c:700, i:'2035nas1k_1-jpg-9454a877e4a1167e0c17876160063974' },
+  { u:'relogio-technos-feminino-ceramic-sapphire-dourado-2035ncq-2n', n:'Technos Feminino Ceramic Sapphire 2035NCQ/2N', b:'Technos', g:'f', p:1097, c:1219, i:'2035ncq2n_1-jpg-32fd4e6c2152b84e2717893311107295' },
   // Condor
   { u:'relogio-condor-feminino-elegante-rose-co2035mvv-k4j', n:'Condor Feminino Elegante Rosé CO2035NUP/4J', b:'Condor', g:'f', p:297, c:311.6, i:'co2035nup4j_1-f2f41e2337bdcd551317892674006755' },
   { u:'relogio-condor-feminino-brilho-dourado-co2035ncp-k4k', n:'Condor Feminino Brilho Dourado CO2035NCP/K4K', b:'Condor', g:'f', p:299, c:329, i:'co2035ncpk4k-ed8a9e064dce0997d117893241074303' },
@@ -51,10 +51,10 @@ export const products = [
   { u:'relogio-condor-feminino-brilho-dourado-co2035nbr-k4c', n:'Condor Feminino Brilho Dourado CO2035NBR/K4C', b:'Condor', g:'f', p:279, c:299, i:'co2035nbrk4c-e111b2fbff864de40217893203848848' },
   { u:'relogio-condor-feminino-mini-dourado-co2035ncu-k4x', n:'Condor Feminino Mini Dourado CO2035NCU/K4X', b:'Condor', g:'f', p:257, c:280, i:'co2035ncuk4x-6772d8aa8789dda26617893281757600' },
   { u:'relogio-condor-feminino-mimos-e-sutilezas-prata-co2035nbf-k4k', n:'Condor Feminino Mimos e Sutilezas Prata CO2035NBF/K4K', b:'Condor', g:'f', p:234, c:260, i:'co2035nbfk4k-892a4c0eee8b761b9d17893220742582' },
-  { u:'relogio-condor-feminino-mimos-e-sutilezas-dourado-co2035nai-k4x', n:'Condor Feminino Mimos e Sutilezas Dourado CO2035NAI/K4X', b:'Condor', g:'f', p:0, c:0, i:'co2035naik4x-6b10d7ad982b7233ab17893298357153' },
+  { u:'relogio-condor-feminino-mimos-e-sutilezas-dourado-co2035nai-k4x', n:'Condor Feminino Mimos e Sutilezas Dourado CO2035NAI/K4X', b:'Condor', g:'f', p:259, c:279, so:true, i:'co2035naik4x-6b10d7ad982b7233ab17893298357153' },
   // Mormaii
   { u:'relogio-mormaii-dial-texturizado-verde-mo2115bs-2v-ake2n', n:'Mormaii Dial Texturizado Verde MO2115BS/2V', b:'Mormaii', g:'m', p:350, c:370, i:'frente-1-515720949d44f633b117972111357057' },
   { u:'relogio-mormaii-dial-texturizado-bege-mo2115bq2x-1tjsa', n:'Mormaii Dial Texturizado Bege MO2115BQ/2X', b:'Mormaii', g:'m', p:350, c:370, i:'b_rel-gio-mormaii-analogico-masculino-mo2115bq2x-bege-5506-a9be543ad0549bc82a17972105051184' },
   { u:'relogio-mormaii-feminino-maui-preto-dourado-mopc21jag-8p', n:'Mormaii Feminino Maui Preto e Dourado MOPC21JAG/8P', b:'Mormaii', g:'f', p:300, c:315, i:'mopc21jag8p-fc02fc3843d3daed3017948844896690' },
-  { u:'relogio-mormaii-feminino-maui-preto-mopc21jah-8p', n:'Mormaii Feminino Maui Preto MOPC21JAH/8P', b:'Mormaii', g:'f', p:0, c:0, i:'relagio-mormaii-feminino-maui-preto-mopc21jah8p-946215d0fa1afe0c6317948852467075' },
+  { u:'relogio-mormaii-feminino-maui-preto-mopc21jah-8p', n:'Mormaii Feminino Maui Preto MOPC21JAH/8P', b:'Mormaii', g:'f', p:300, c:315, i:'relagio-mormaii-feminino-maui-preto-mopc21jah8p-946215d0fa1afe0c6317948852467075' },
 ].map(x => ({ ...x, src: C + x.i + '-1024-1024.webp', img: 'img/p/' + x.u + '.webp' }));

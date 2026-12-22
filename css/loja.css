@@ -33,13 +33,19 @@
 #vitrine .pc--big .pc__media img { padding: 4%; }
 #vitrine .pc--big .pc__name { font-size: 18px; }
 @media (max-width: 1023px) { #vitrine .pc-grid > .pc { grid-column: span 6; } #vitrine .pc__media { height: auto; aspect-ratio: 1 / 1; } #vitrine .pc-grid > .pc--big { grid-column: span 12; } #vitrine .pc--big .pc__media { aspect-ratio: 4 / 3; } }
+@media (max-width: 479px) { #vitrine .pc--big .pc__media { aspect-ratio: 16 / 9; } }
 
 /* marcas: a foto troca com a linha sob o ponteiro (data-peek, system.js) */
 .brand-rows li { cursor: pointer; }
 .brand-rows .rows__value { font: 400 20px/1.2 var(--font-display); white-space: nowrap; }
 .brand-more { margin-top: var(--s-6); }
 .peek-photo { min-height: min(620px, var(--ly-fit)); }
-@media (max-width: 1023px) { .peek-photo { min-height: 0; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
+/* no toque não há ponteiro para trocar a foto: as quatro marcas aparecem juntas, 2x2 */
+@media (max-width: 1023px) {
+  .grid.fill > .peek-photo { min-height: 0; aspect-ratio: auto; margin-top: var(--s-7); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--s-3); background: none; border-radius: 0; overflow: visible; }
+  .peek-photo::before, .peek-photo::after { content: none; }
+  .peek-photo > .frame__img, .peek-photo > .frame__img[hidden] { display: block !important; position: static; width: 100%; height: 100%; min-height: 0; padding: 0; object-fit: cover !important; background: #fff; border-radius: var(--r-md); }
+}
 
 /* Forlan: a foto do Primoris se revela (picture-develops) */
 .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
@@ -80,8 +86,12 @@
 
 /* títulos sem hifenização no meio da palavra */
 h1, h2 { hyphens: manual; -webkit-hyphens: manual; }
-/* @relogioslavirico quebra em telas estreitas */
-.rows--spec .rows__value { overflow-wrap: anywhere; text-align: right; }
+/* valores curtos ficam inteiros; o nome à esquerda é que quebra */
+.rows--spec .rows__value { text-align: right; }
+@media (max-width: 479px) {
+  .rows--spec > li { grid-template-columns: minmax(6.5rem, 1fr) minmax(0, max-content); }
+  .rows--spec .rows__value { max-width: none; white-space: normal; text-wrap: balance; }
+}
 /* a palavra grande do rodapé: espaço para as ascendentes da serifa */
 .close__word { padding-top: .12em; line-height: 1.05; }
 @media (max-width: 1023px) {

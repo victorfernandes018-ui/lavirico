@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Todos os relógios: Lavi Rico Relógios</title>
-<meta name="claude:search" content="Catálogo de uma relojoaria online com 47 relógios, cada um com foto, preço, desconto e parcelas. Filtros por marca (Forlan, Technos, Condor, Mormaii) e por masculino ou feminino. Visual creme e verde escuro, em grade de produtos como uma loja virtual.">
+<meta name="claude:search" content="Catálogo de uma relojoaria online com {{count}} relógios, cada um com foto, preço, desconto e parcelas. Filtros por marca (Forlan, Technos, Condor, Mormaii) e por masculino ou feminino. Visual creme e verde escuro, em grade de produtos como uma loja virtual.">
 <meta name="description" content="Relógios originais Technos, Forlan Swiss Made, Condor e Mormaii, escolhidos um a um. Até 12x no cartão e atendimento pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lavi Rico Relógios">
@@ -140,7 +140,8 @@
     count.textContent = n + (n === 1 ? ' modelo' : ' modelos') + ', em até 12x no cartão.';
   }
   chips.forEach(c => c.addEventListener('click', () => { apply(c.dataset.f); history.replaceState(null, '', c.id ? '#' + c.id : location.pathname); }));
-  const h = location.hash.slice(1); const start = chips.find(c => c.id === h); if (start) apply(start.dataset.f);
+  const fromHash = () => { const start = chips.find(c => c.id === location.hash.slice(1)); if (start) apply(start.dataset.f); };
+  addEventListener('hashchange', fromHash); fromHash();
 })();
 </script>
 </body>
