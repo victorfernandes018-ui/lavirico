@@ -3,6 +3,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { products } from './data/products.mjs';
+import { statSync } from 'node:fs';
+
+// o catálogo em PDF (node scripts/catalogo-pdf.mjs) e o seu tamanho, mostrado ao lado do link
+const pdfSize = (statSync('Catalogo-Lavi-Rico.pdf').size / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '\u00a0MB';
 
 const live = products.filter(p => p.p > 0);
 const bySlug = Object.fromEntries(live.map(p => [p.u, p]));
@@ -36,6 +40,7 @@ function fill(tpl) {
       .slice().sort((a, b) => (!!a.so - !!b.so) || (b.p - a.p))
       .map(p => card(p, { cls: '' })).join('\n'))
     .replace(/\{\{count\}\}/g, String(live.length))
+    .replace(/\{\{pdfSize\}\}/g, pdfSize)
     .replace(/\{\{from:(\w+)\}\}/g, (_, b) => brl(Math.min(...live.filter(p => p.b === b).map(p => p.p))))
     .replace(/\{\{fromShort:(\w+)\}\}/g, (_, b) => 'R$\u00a0' + Math.min(...live.filter(p => p.b === b).map(p => p.p)).toLocaleString('pt-BR'))
     .replace(/\{\{price:([^}]+)\}\}/g, (_, s) => brl(get(s).p))

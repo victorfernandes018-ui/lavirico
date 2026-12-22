@@ -83,6 +83,13 @@
 @media (max-width: 767px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) 12px; } .pc__price b { font-size: 19px; } .pc__inst { font-size: 13px; } }
 .cat-grid .pc[hidden] { display: none; }
 .cat-count { color: var(--muted); margin-top: var(--s-4); }
+.cat-title { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4) var(--s-6); flex-wrap: wrap; }
+.pdf-btn { display: inline-flex; align-items: center; gap: var(--s-2); padding: 12px 18px; border: 1px solid var(--ink); border-radius: var(--r-sm, 6px);
+  color: var(--ink); font: 500 15px/1 var(--font-text); text-decoration: none; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.pdf-btn svg { width: 18px; height: 18px; flex: none; }
+.pdf-btn span { font-weight: 400; opacity: .7; }
+.pdf-btn:hover { background: var(--ink); color: var(--bg); }
+.pdf-btn:active { transform: translateY(1px); }
 
 /* títulos sem hifenização no meio da palavra */
 h1, h2 { hyphens: manual; -webkit-hyphens: manual; }
